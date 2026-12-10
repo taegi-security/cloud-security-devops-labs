@@ -1,0 +1,3 @@
+key_name        = "your-aws-key"
+public_key_path = "~/.ssh/your-aws-key.pub"
+admin_cidr      = "YOUR_PUBLIC_IP/32"

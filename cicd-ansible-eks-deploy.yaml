@@ -1,0 +1,12 @@
+---
+- hosts: k8s
+  become: yes
+  tasks:
+    - name: Apply Kubernetes Deployment
+      shell: /root/bin/kubectl apply -f /root/cicd-eks-deployment.yaml
+
+    - name: Apply Kubernetes Service
+      shell: /root/bin/kubectl apply -f /root/cicd-eks-service.yaml
+
+    - name: Trigger zero-downtime rollout restart
+      shell: /root/bin/kubectl rollout restart deployment.apps/webapp-eks

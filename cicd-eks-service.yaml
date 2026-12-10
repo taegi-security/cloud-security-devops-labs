@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: webapp-eks-lb
+  labels:
+    app: webapp-eks
+spec:
+  selector:
+    app: webapp-eks
+  ports:
+    - port: 8080
+      targetPort: 8080
+  type: LoadBalancer

@@ -1,0 +1,27 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: webapp-eks
+  labels:
+    app: webapp-eks
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: webapp-eks
+  template:
+    metadata:
+      labels:
+        app: webapp-eks
+    spec:
+      containers:
+        - name: webapp-eks
+          image: <YOUR_DOCKERHUB_USER>/tomcat-webapp:latest
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 8080
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 1

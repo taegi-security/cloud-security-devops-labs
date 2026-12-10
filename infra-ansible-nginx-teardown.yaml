@@ -1,0 +1,25 @@
+---
+- hosts: webservers
+  become: yes
+  tasks:
+    - name: Close HTTP service in firewalld
+      firewalld:
+        service: http
+        permanent: true
+        state: disabled
+        immediate: yes
+
+    - name: Stop nginx service
+      service:
+        name: nginx
+        state: stopped
+
+    - name: Remove nginx package
+      dnf:
+        name: nginx
+        state: absent
+
+    - name: Remove default index.html
+      file:
+        path: /usr/share/nginx/html/index.html
+        state: absent

@@ -1,0 +1,15 @@
+---
+- hosts: ansible
+  vars:
+    dockerhub_repo: "<YOUR_DOCKERHUB_USER>/tomcat-webapp"
+  tasks:
+    - name: Build Docker image
+      shell: docker build -t tomcat-webapp .
+      args:
+        chdir: /opt/devopsjob
+
+    - name: Tag Docker image
+      shell: "docker tag tomcat-webapp {{ dockerhub_repo }}:latest"
+
+    - name: Push Docker image
+      shell: "docker push {{ dockerhub_repo }}:latest"
